@@ -1,45 +1,59 @@
 # 👀 Terraform Variables Resolution
 
-> Vibe-Coded Project, no tests - Use at your own risk or trust [Claude](https://www.anthropic.com/claude), bro!
+See the value of every Terraform variable, local and module output right next to it, no matter which file it is written in.
 
-> **Resolve local terraform variables recursively and display them as inlay text besides your variables** - VS Code Extension
+```hcl
+resource "aws_instance" "web" {
+  instance_type = var.instance_type → "t3.micro" | "t3.large"
+  subnet_id     = var.subnet_id → aws_subnet.main.id
+  tags          = local.tags → { env = "dev", team = "core" }
+}
+```
 
-[![View on Marketplace](https://img.shields.io/badge/View_on-Marketplace-blue?logo=terraform)](https://marketplace.visualstudio.com/items?itemName=trueberryless.terraform-variables-resolution)
-[![View on GitHub](https://img.shields.io/badge/View_on-GitHub-green?logo=github)](https://github.com/trueberryless/terraform-variables-resolution)
+A hint lists every value that a reference can have. Hover it to see where each value is written, or <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + click it to jump there.
 
-## ✨ Features
+## Editors
 
-- 🚀 **Fast development** - Immediately see the value behind the variable besides it like in Rider
-- 🎯 **Multiple variants** - Displays all variants of variables if module is used more than once
-- 🔄 **Cache Management** - Intelligent caching to avoid redundant resolutions
+- **VS Code**: install [Terraform Variables Resolution](https://marketplace.visualstudio.com/items?itemName=trueberryless.terraform-variables-resolution) from the marketplace.
+- **Zed**: see the [Zed extension](packages/zed).
+- **Other editors**: use the [language server](packages/language-server) with any LSP client that supports inlay hints.
 
-## 📚 Resources
+## Where values come from
 
-- ✍️ [**Blog Post**](https://blog.trueberryless.org/blog/terraform-variables-resolution/) - Vibe-coding a VS Code Extension for Terraform projects
+All `.tf`, `.tofu`, `.tfvars` and `.tfvars.json` files in your workspace are read, except for those in hidden directories and `node_modules`.
 
-## ⌛ How It Works
+- **Modules** get the values of every `module` block that calls them with a local `source`, through any number of levels.
+- **Root modules** get the values of `terraform.tfvars` and `*.auto.tfvars`. Every other `.tfvars` file counts as one way to run the module, so `dev.tfvars` and `prod.tfvars` give you two values. Variable files belong to the closest directory above them that contains Terraform code. If there is none, they belong to the root modules next to them that declare one of their variables.
+- **Default values** are used when nothing else sets a variable.
 
-This VS Code Extension analyzes your project with these steps to help you write Terraform code:
+Whatever is only known when Terraform runs, such as resource attributes, stays in the hint as code. Outputs of modules have no hint in that case. Values of variables that are marked as `sensitive` are never shown.
 
-1. **📄 Parse** - Parse Terraform code
-2. **🔍 Analyze** - Look for module variables in whole project
-3. **💾 Cache** - Save resolutions for future incremental updates
-4. **👀 Display** - Visualize the values after the variable name
+`.tf.json` files and modules from a registry are not read.
 
-## ⚙️ Configuration
+## Performance
 
-### 📝 Basic Settings
+A file's hints take about a millisecond, and the time doesn't grow with the size of the project. Indexing a repository with 8,000 files takes about 0.3 seconds, and an edit in it takes about 5 milliseconds to reach all other files. Run `pnpm bench` to measure it on your machine.
 
-| Parameter                   | Description                     | Default |
-| --------------------------- | ------------------------------- | ------- |
-| `terraformResolver.enabled` | Enable or disable the extension | `true`  |
+## Development
 
-## 🔧 Maintenance
+| Package                                        | Description                                            |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| [`packages/core`](packages/core)               | Parses, indexes and evaluates Terraform files          |
+| [`packages/vscode`](packages/vscode)           | VS Code extension, which runs the core directly        |
+| [`packages/language-server`](packages/language-server) | Language server around the core, published to npm |
+| [`packages/zed`](packages/zed)                 | Zed extension, which installs the language server      |
 
-The VSCE_PAT will expire on 07/31/2026.
+```bash
+pnpm install
+pnpm test      # unit tests
+pnpm test:e2e  # tests in a real VS Code
+pnpm build
+```
 
-<div align="center">
+Press <kbd>F5</kbd> in VS Code to try the extension.
 
-**Made with [Claude](https://www.anthropic.com/claude) by [trueberryless](https://trueberryless.org)**
+The story behind this project is on [my blog](https://blog.trueberryless.org/blog/terraform-variables-resolution/).
 
-</div>
+## License
+
+Licensed under the [MIT License](LICENSE), Copyright © [trueberryless](https://felixs.dev).
