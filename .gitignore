@@ -1,7 +1,8 @@
+*.vsix
+*.wasm
 .vscode-test/
 coverage/
 dist/
+examples/large/
 node_modules/
 target/
-*.vsix
-*.wasm

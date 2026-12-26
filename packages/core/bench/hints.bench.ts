@@ -3,19 +3,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, test } from "vitest";
 
+import { writeLargeProject } from "../../../examples/generate-large";
 import { Workspace } from "../src/workspace";
-import { writeFixture } from "./fixture";
 
+const SERVICE = "teams/team-000/service-00000";
 const SERVICE_COUNT = 1000;
 
 describe(`${SERVICE_COUNT} services`, () => {
   const root = mkdtempSync(join(tmpdir(), "terraform-bench-"));
-  const main = join(root, "modules/service-0/main.tf");
-  const variables = join(root, "services/service-0/variables.tf");
+  const main = join(root, SERVICE, "modules/app/main.tf");
+  const variables = join(root, SERVICE, "variables.tf");
   const workspace = new Workspace();
 
   beforeAll(async () => {
-    writeFixture(root, SERVICE_COUNT);
+    writeLargeProject(root, SERVICE_COUNT);
     await workspace.load([root]);
   });
 

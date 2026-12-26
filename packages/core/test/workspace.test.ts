@@ -59,6 +59,19 @@ describe("Workspace", () => {
     expect(workspace.fileCount).toBe(1);
   });
 
+  test("keeps the files of a directory that still exists", () => {
+    expect(workspace.syncPath(join(root, "deeply"))).toBe(false);
+    expect(workspace.fileCount).toBe(2);
+  });
+
+  test("keeps open documents of a deleted directory", () => {
+    const path = join(root, "deeply/nested/module/main.tf");
+    workspace.setDocument(path, "locals { a = 1 }");
+    rmSync(join(root, "deeply"), { recursive: true });
+    workspace.syncPath(join(root, "deeply"));
+    expect(workspace.fileCount).toBe(2);
+  });
+
   test("ignores changes in hidden directories", () => {
     workspace.syncPath(join(root, ".terraform/modules/x/main.tf"));
     expect(workspace.fileCount).toBe(2);

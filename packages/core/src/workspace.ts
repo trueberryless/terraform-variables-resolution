@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { setImmediate } from "node:timers/promises";
 
@@ -26,7 +26,10 @@ export class Workspace {
   }
 
   /** Indexes all Terraform files in `roots`. The previous index stays available until this is done. */
-  async load(roots: string[] = this.#roots): Promise<void> {
+  async load(
+    roots: string[] = this.#roots,
+    options?: LoadOptions
+  ): Promise<void> {
     this.#roots = roots;
     const loadId = ++this.#loadId;
     const project = new Project();
@@ -38,6 +41,7 @@ export class Workspace {
       if (path !== undefined && text !== undefined) project.setFile(path, text);
 
       if (performance.now() - blockedSince > MAX_BLOCKING_TIME) {
+        options?.onProgress?.(project.fileCount);
         await setImmediate();
         if (loadId !== this.#loadId) return;
         blockedSince = performance.now();
@@ -64,11 +68,9 @@ export class Workspace {
   syncPath(path: string): boolean {
     this.#changedPaths.add(path);
     if (this.#documents.has(path)) return false;
+    if (!isTerraformFile(path)) return this.#syncDirectory(path);
 
-    const text =
-      isTerraformFile(path) && this.#isIndexed(path)
-        ? readTextFile(path)
-        : undefined;
+    const text = this.#isIndexed(path) ? readTextFile(path) : undefined;
     if (text === undefined) return this.#project.deletePath(path);
     this.#project.setFile(path, text);
     return true;
@@ -76,6 +78,18 @@ export class Workspace {
 
   getHints(path: string, start?: number, end?: number): Hint[] {
     return this.#project.getHints(path, start, end);
+  }
+
+  /** Editors also report directories that still exist, whose files get their own events. */
+  #syncDirectory(path: string) {
+    if (existsSync(path) || !this.#project.deletePath(path)) return false;
+
+    for (const [document, text] of this.#documents) {
+      if (document.startsWith(path + sep)) {
+        this.#project.setFile(document, text);
+      }
+    }
+    return true;
   }
 
   #isIndexed(path: string) {
@@ -130,4 +144,9 @@ function readTextFile(path: string) {
 
 function isFileSystemError(error: unknown) {
   return error instanceof Error && "code" in error;
+}
+
+interface LoadOptions {
+  /** Called now and then with the number of files that are indexed so far. */
+  onProgress?: (fileCount: number) => void;
 }

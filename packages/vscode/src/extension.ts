@@ -63,11 +63,19 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 
   async function load() {
+    const roots = (vscode.workspace.workspaceFolders ?? [])
+      .filter((folder) => folder.uri.scheme === "file")
+      .map((folder) => folder.uri.fsPath);
     const start = performance.now();
-    await workspace.load(
-      (vscode.workspace.workspaceFolders ?? [])
-        .filter((folder) => folder.uri.scheme === "file")
-        .map((folder) => folder.uri.fsPath)
+    await vscode.window.withProgress(
+      { location: vscode.ProgressLocation.Window },
+      (progress) =>
+        workspace.load(roots, {
+          onProgress: (fileCount) =>
+            progress.report({
+              message: `Indexing Terraform files: ${fileCount}`,
+            }),
+        })
     );
     const duration = Math.round(performance.now() - start);
     output.info(`Indexed ${workspace.fileCount} files in ${duration} ms.`);

@@ -14,6 +14,6 @@
     "types": ["node", "mocha"],
     "verbatimModuleSyntax": true
   },
-  "include": ["packages", "*.ts"],
+  "include": ["examples", "packages", "*.ts"],
   "exclude": ["**/dist", "**/node_modules"]
 }

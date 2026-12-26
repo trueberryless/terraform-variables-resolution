@@ -23,7 +23,7 @@
   "type": "module",
   "sideEffects": false,
   "bin": {
-    "terraform-variables-language-server": "./dist/cli.mjs"
+    "terraform-variables-language-server": "dist/cli.mjs"
   },
   "files": [
     "dist"
