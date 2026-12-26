@@ -20,8 +20,8 @@ variable "zones" {
   default = ["a", "b", "c"]
 }
 
-variable "database_password" {
+variable "owner_email" {
   type      = string
-  default   = "never-shown-in-a-hint"
+  default   = "never-shown@example.com"
   sensitive = true
 }

@@ -29,11 +29,11 @@ module "worker" {
 
 resource "terraform_data" "summary" {
   input = {
-    api_url  = module.api.url
-    label    = module.worker.label
-    password = var.database_password
-    team     = local.tags.team
-    zone     = "${var.region}${var.zones[0]}"
+    api_url = module.api.url
+    label   = module.worker.label
+    owner   = var.owner_email
+    team    = local.tags.team
+    zone    = "${var.region}${var.zones[0]}"
 
     # Only known when Terraform runs, so this output has no hint.
     api_id = module.api.id

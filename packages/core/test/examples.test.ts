@@ -22,6 +22,6 @@ describe("examples", () => {
     expect(
       hints.map((hint) => `${hint.position.line + 1} ${hint.label}`)
     ).toMatchSnapshot();
-    expect(JSON.stringify(hints)).not.toContain("never-shown-in-a-hint");
+    expect(JSON.stringify(hints)).not.toContain("never-shown");
   });
 });
