@@ -10,10 +10,11 @@
 			"type": "extensionHost",
 			"request": "launch",
 			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}"
+				"--extensionDevelopmentPath=${workspaceFolder}/packages/vscode",
+				"${workspaceFolder}/packages/vscode/test/fixture"
 			],
 			"outFiles": [
-				"${workspaceFolder}/out/**/*.js"
+				"${workspaceFolder}/packages/vscode/dist/**/*.cjs"
 			],
 			"preLaunchTask": "${defaultBuildTask}"
 		}
