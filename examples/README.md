@@ -23,7 +23,7 @@ A generated project with 2,000 services in 100 teams, which is about 16,000 file
 pnpm example:large
 ```
 
-Pass a number to change the number of services, such as `pnpm example:large 10000`. The directory is ignored by git, and running the command again replaces it. These files are the hardest ones:
+Pass a number to change the number of services, such as `pnpm example:large 10000`. The directory is ignored by this repository and gets a Git repository of its own, because Zed shows no hints in ignored files. Running the command again replaces it. These files are the hardest ones:
 
 - `modules/label/main.tf` is used by every service, in every environment.
 - `monolith/main.tf` has 18,000 lines and 6,000 references.

@@ -12,6 +12,8 @@ The extension needs the [Terraform](https://zed.dev/extensions/terraform) or [Op
 }
 ```
 
+Zed never asks for hints in files that are ignored by Git.
+
 The [language server](../language-server) is installed from npm. If `terraform-variables-language-server` is on your `PATH`, that one is used instead.
 
 ## Development

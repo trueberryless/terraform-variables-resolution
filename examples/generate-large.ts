@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -18,6 +19,8 @@ if (import.meta.main) {
   const root = join(import.meta.dirname, "large");
   rmSync(root, { force: true, recursive: true });
   const fileCount = writeLargeProject(root, serviceCount);
+  // Zed shows no hints in files that the surrounding repository ignores.
+  execFileSync("git", ["init", "--quiet", "--template=", root]);
   console.info(`Wrote ${fileCount} files to ${root}`);
 }
 
