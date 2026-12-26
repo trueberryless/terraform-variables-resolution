@@ -32,7 +32,7 @@
   "scripts": {
     "build": "tsdown",
     "package": "pnpm dlx @vscode/vsce@4.1.1 package --no-dependencies",
-    "publish:marketplace": "pnpm dlx @vscode/vsce@4.1.1 publish --no-dependencies --skip-duplicate",
+    "publish:marketplace": "pnpm dlx @vscode/vsce@4.1.1 publish --oidc --no-dependencies --skip-duplicate",
     "test:e2e": "vscode-test",
     "vscode:prepublish": "pnpm build"
   },

@@ -39,5 +39,3 @@ jobs:
           pr-title: "ci: release"
           publish-script: pnpm run release
           version-script: pnpm run version
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
