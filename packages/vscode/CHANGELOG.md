@@ -1,5 +1,13 @@
 # terraform-variables-resolution
 
+## 0.2.1
+
+### Patch Changes
+
+- [#16](https://github.com/trueberryless/terraform-variables-resolution/pull/16) [`3c510e6`](https://github.com/trueberryless/terraform-variables-resolution/commit/3c510e69596208708e205e42390dcb3960bd04d6) Thanks [@trueberryless](https://github.com/trueberryless)! - Shows in the status bar how many files are indexed while the workspace loads.
+
+- [#16](https://github.com/trueberryless/terraform-variables-resolution/pull/16) [`3c510e6`](https://github.com/trueberryless/terraform-variables-resolution/commit/3c510e69596208708e205e42390dcb3960bd04d6) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes missing hints after an editor reports a change of a directory, which made the language server forget all files in it. Files that are open in the editor also keep their hints when their directory is deleted.
+
 ## 0.2.0
 
 ### Minor Changes
