@@ -1,0 +1,45 @@
+{
+  "name": "terraform-variables-language-server",
+  "version": "0.0.0",
+  "description": "Language server that shows the values of Terraform variables, locals and module outputs as inlay hints.",
+  "keywords": [
+    "inlay-hints",
+    "language-server",
+    "lsp",
+    "opentofu",
+    "terraform"
+  ],
+  "homepage": "https://github.com/trueberryless/terraform-variables-resolution",
+  "bugs": {
+    "url": "https://github.com/trueberryless/terraform-variables-resolution/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trueberryless/terraform-variables-resolution.git",
+    "directory": "packages/language-server"
+  },
+  "license": "MIT",
+  "author": "trueberryless <trueberryless@gmail.com> (https://felixs.dev)",
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "terraform-variables-language-server": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown"
+  },
+  "devDependencies": {
+    "@terraform-variables-resolution/core": "workspace:*",
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.16"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
