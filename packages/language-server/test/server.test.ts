@@ -17,6 +17,8 @@ import {
   InlayHintRequest,
   type ProtocolConnection,
   RegistrationRequest,
+  WorkDoneProgress,
+  WorkDoneProgressCreateRequest,
 } from "vscode-languageserver/node";
 
 import { startServer } from "../src/server";
@@ -24,6 +26,7 @@ import { startServer } from "../src/server";
 const MAIN = 'variable "x" {}\noutput "o" {\n  value = var.x\n}';
 
 describe("startServer", () => {
+  const progress = vi.fn<(value: { kind: string }) => void>();
   const refresh = vi.fn<() => void>();
   let client: ProtocolConnection;
   let root: string;
@@ -39,10 +42,14 @@ describe("startServer", () => {
     client = createProtocolConnection(output, input);
     client.onRequest(InlayHintRefreshRequest.type, refresh);
     client.onRequest(RegistrationRequest.type, () => {});
+    client.onRequest(WorkDoneProgressCreateRequest.type, ({ token }) => {
+      client.onProgress(WorkDoneProgress.type, token, progress);
+    });
     client.listen();
 
     const result = await client.sendRequest(InitializeRequest.type, {
       capabilities: {
+        window: { workDoneProgress: true },
         workspace: {
           didChangeWatchedFiles: { dynamicRegistration: true },
           inlayHint: { refreshSupport: true },
@@ -85,6 +92,13 @@ describe("startServer", () => {
       ],
       position: { character: 15, line: 2 },
     });
+  });
+
+  test("reports its progress while it indexes", async () => {
+    await requestHints();
+    expect(progress.mock.calls.map(([value]) => value.kind)).toEqual(
+      expect.arrayContaining(["begin", "end"])
+    );
   });
 
   test("follows edits of open documents", async () => {

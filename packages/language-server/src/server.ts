@@ -98,8 +98,13 @@ export function startServer(connection: Connection): void {
   connection.listen();
 
   async function load() {
+    const progress = await connection.window.createWorkDoneProgress();
+    progress.begin("Indexing Terraform files");
     const start = performance.now();
-    await workspace.load(Array.from(roots));
+    await workspace.load(Array.from(roots), {
+      onProgress: (fileCount) => progress.report(`${fileCount} files`),
+    });
+    progress.done();
     const duration = Math.round(performance.now() - start);
     connection.console.info(
       `Indexed ${workspace.fileCount} files in ${duration} ms.`

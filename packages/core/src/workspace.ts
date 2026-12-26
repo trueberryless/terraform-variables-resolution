@@ -26,7 +26,10 @@ export class Workspace {
   }
 
   /** Indexes all Terraform files in `roots`. The previous index stays available until this is done. */
-  async load(roots: string[] = this.#roots): Promise<void> {
+  async load(
+    roots: string[] = this.#roots,
+    options?: LoadOptions
+  ): Promise<void> {
     this.#roots = roots;
     const loadId = ++this.#loadId;
     const project = new Project();
@@ -38,6 +41,7 @@ export class Workspace {
       if (path !== undefined && text !== undefined) project.setFile(path, text);
 
       if (performance.now() - blockedSince > MAX_BLOCKING_TIME) {
+        options?.onProgress?.(project.fileCount);
         await setImmediate();
         if (loadId !== this.#loadId) return;
         blockedSince = performance.now();
@@ -140,4 +144,9 @@ function readTextFile(path: string) {
 
 function isFileSystemError(error: unknown) {
   return error instanceof Error && "code" in error;
+}
+
+interface LoadOptions {
+  /** Called now and then with the number of files that are indexed so far. */
+  onProgress?: (fileCount: number) => void;
 }
