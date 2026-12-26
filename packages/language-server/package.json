@@ -1,6 +1,6 @@
 {
   "name": "terraform-variables-language-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Language server that shows the values of Terraform variables, locals and module outputs as inlay hints.",
   "keywords": [
     "inlay-hints",
