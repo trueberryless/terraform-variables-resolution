@@ -1,5 +1,29 @@
 # terraform-variables-resolution
 
+## 0.2.0
+
+### Minor Changes
+
+- [#15](https://github.com/trueberryless/terraform-variables-resolution/pull/15) [`5a54d7e`](https://github.com/trueberryless/terraform-variables-resolution/commit/5a54d7e42a1f25ae64e9f92bb2c4ad5a2e67695e) Thanks [@trueberryless](https://github.com/trueberryless)! - Adds support for OpenTofu's `.tofu` files, and gives `.tfvars` files the `terraform-vars` language, like the official Terraform extension does.
+
+- [#15](https://github.com/trueberryless/terraform-variables-resolution/pull/15) [`5a54d7e`](https://github.com/trueberryless/terraform-variables-resolution/commit/5a54d7e42a1f25ae64e9f92bb2c4ad5a2e67695e) Thanks [@trueberryless](https://github.com/trueberryless)! - Rewrites how values are resolved, so that hints appear instantly and are correct in large projects.
+  
+  The whole workspace is indexed once and kept in memory. Files nested at any depth are found, and hints update while you type, even in other files that use the edited value.
+  
+  Values now follow the way Terraform works:
+  
+  - Values are passed through nested modules, from every place that calls a module. Values that belong to different callers or variable files are never mixed.
+  - Strings with `${...}`, conditions, operators, object keys, list indexes and common functions like `merge` are evaluated.
+  - Every `.tfvars` file is matched to its root module, in the order that Terraform loads them.
+  - Values marked as `sensitive` are never shown.
+  - Module outputs only have a hint when their value is written in the code.
+  
+  The hint shows the values themselves instead of `multiple values` or `complex object`. The popover links to the line where each value is written, and <kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + click on a hint jumps there.
+
+### Patch Changes
+
+- [#13](https://github.com/trueberryless/terraform-variables-resolution/pull/13) [`ed906c5`](https://github.com/trueberryless/terraform-variables-resolution/commit/ed906c55cb323740d56526118af8b1e493c27835) Thanks [@trueberryless-bot](https://github.com/trueberryless-bot)! - Removes the confusing `Context` line from the inlay hint popover of single values and complex objects.
+
 ## 0.1.3
 
 ### Patch Changes
