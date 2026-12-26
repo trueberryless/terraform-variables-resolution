@@ -28,11 +28,15 @@ All `.tf`, `.tofu`, `.tfvars` and `.tfvars.json` files in your workspace are rea
 
 Whatever is only known when Terraform runs, such as resource attributes, stays in the hint as code. Outputs of modules have no hint in that case. Values of variables that are marked as `sensitive` are never shown.
 
-`.tf.json` files and modules from a registry are not read.
+`.tf.json` files and modules from a registry are not read. If a module is used more than 500 times, only 500 of its usages are evaluated.
+
+## Try it out
+
+The [`examples`](examples) directory has a small Terraform project, a small OpenTofu project and a generator for a project with thousands of files.
 
 ## Performance
 
-A file's hints take about a millisecond, and the time doesn't grow with the size of the project. Indexing a repository with 8,000 files takes about 0.3 seconds, and an edit in it takes about 5 milliseconds to reach all other files. Run `pnpm bench` to measure it on your machine.
+A file's hints usually take a few milliseconds, even in projects with thousands of files. Indexing a project with 16,000 files takes about a second, and an edit in it takes about 10 milliseconds to reach all other files. Run `pnpm bench` to measure it on your machine.
 
 ## Development
 

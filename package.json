@@ -17,6 +17,7 @@
     "bench": "vitest bench --run",
     "build": "pnpm -r build",
     "check": "tsc --noEmit",
+    "example:large": "node examples/generate-large.ts",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "knip": "knip",

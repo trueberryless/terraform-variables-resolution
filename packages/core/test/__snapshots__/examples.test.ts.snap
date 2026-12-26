@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`examples > have the expected hints in opentofu/main.tofu 1`] = `
+[
+  "17 → "Servus"",
+  "17 → "de"",
+  "22 → "Servus"",
+  "22 → "de"",
+  "26 → "!"",
+]
+`;
+
+exports[`examples > have the expected hints in opentofu/modules/greeting/main.tofu 1`] = `
+[
+  "14 → "!"",
+  "18 → "Servus"",
+  "18 → each.key",
+  "18 → "!"",
+]
+`;
+
+exports[`examples > have the expected hints in terraform/main.tf 1`] = `
+[
+  "2 → "dev" | "production"",
+  "3 → "dev" | "production"",
+  "4 → false | true",
+  "7 → "dev" | "production"",
+  "8 → "eu-west-1"",
+  "15 → "shop-dev" | "shop-production"",
+  "17 → 1 | 3",
+  "18 → "t3.micro" | "m7i.large"",
+  "18 → "dev" | "production"",
+  "19 → { team = "platform", environment = "dev", regio… | +1",
+  "25 → "shop-dev" | "shop-production"",
+  "26 → "t3.micro"",
+  "27 → { team = "platform", environment = "dev", regio… | +1",
+  "32 → "https://shop-dev-api.example.com:8080" | +1",
+  "33 → "DATA/SHOP-DEV-WORKER" | +1",
+  "34 → (sensitive value)",
+  "35 → "platform"",
+  "36 → "eu-west-1"",
+  "36 → "a"",
+  "44 → ["a", "b", "c"] | ["a", "b"]",
+  "47 → ["a", "b", "c"] | ["a", "b"]",
+]
+`;
+
+exports[`examples > have the expected hints in terraform/modules/service/main.tf 1`] = `
+[
+  "5 → "shop-dev-api" | "shop-production-api" | +2",
+  "6 → { team = "platform", environment = "dev", regio… | +3",
+  "11 → "PLATFORM/SHOP-DEV-API" | +3",
+  "12 → 8080 | 80",
+  "13 → 1 | 3",
+  "14 → "t3.micro" | "m7i.large"",
+  "15 → "platform" | "data"",
+]
+`;
+
+exports[`examples > have the expected hints in terraform/modules/service/modules/label/main.tf 1`] = `
+[
+  "10 → "platform" | "data"",
+  "10 → "shop-dev-api" | "shop-production-api" | +2",
+]
+`;
+
+exports[`examples > have the expected hints in terraform/modules/service/outputs.tf 1`] = `
+[
+  "6 → "PLATFORM/SHOP-DEV-API" | +3",
+  "10 → "shop-dev-api" | "shop-production-api" | +2",
+  "10 → 8080 | 80",
+]
+`;
