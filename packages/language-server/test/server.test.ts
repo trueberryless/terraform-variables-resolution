@@ -117,6 +117,16 @@ describe("startServer", () => {
     expect(await requestHints()).toMatchObject([{ label: [{ value: "→ 2" }] }]);
   });
 
+  test("keeps its hints when the client reports a new directory", async () => {
+    await requestHints();
+    await client.sendNotification(DidChangeWatchedFilesNotification.type, {
+      changes: [
+        { type: FileChangeType.Created, uri: pathToFileURL(root).href },
+      ],
+    });
+    expect(await requestHints()).toHaveLength(1);
+  });
+
   function requestHints() {
     return client.sendRequest(InlayHintRequest.type, {
       range: {
