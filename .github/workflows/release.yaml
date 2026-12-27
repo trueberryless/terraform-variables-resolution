@@ -14,10 +14,19 @@ jobs:
     name: Version and publish
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
-      pull-requests: write
     steps:
+      # GitHub holds back the checks of pull requests that the default token opens.
+      - name: Generate GitHub App token
+        id: generate_token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -36,6 +45,7 @@ jobs:
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           commit-message: "ci: release"
+          github-token: ${{ steps.generate_token.outputs.token }}
           pr-title: "ci: release"
           publish-script: pnpm run release
           version-script: pnpm run version
