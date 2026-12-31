@@ -2,7 +2,7 @@
   "name": "terraform-variables-resolution",
   "displayName": "Terraform Variables Resolution",
   "description": "See the value of every Terraform variable, local and module output right next to it.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "trueberryless",
   "icon": "icon.jpg",
   "private": true,

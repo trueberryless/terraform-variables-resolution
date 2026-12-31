@@ -1,5 +1,11 @@
 # terraform-variables-resolution
 
+## 0.2.2
+
+### Patch Changes
+
+- [#21](https://github.com/trueberryless/terraform-variables-resolution/pull/21) [`1f2886a`](https://github.com/trueberryless/terraform-variables-resolution/commit/1f2886a07b4607e6c60ad6ed1e73611a9a9c6680) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes hints for `false && …` and `true || …` expressions, which show their result even if the other side is only known when Terraform runs.
+
 ## 0.2.1
 
 ### Patch Changes
