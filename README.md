@@ -56,7 +56,7 @@ pnpm build
 
 Press <kbd>F5</kbd> in VS Code to try the extension.
 
-The story behind this project is on [my blog](https://blog.trueberryless.org/blog/terraform-variables-resolution/).
+The story behind this project is on [my blog](https://blog.felixs.dev/blog/terraform-variables-resolution/).
 
 ## License
 
