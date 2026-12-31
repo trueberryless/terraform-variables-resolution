@@ -175,9 +175,21 @@ function evaluateBinary(
 ): ValueContent | undefined {
   const left = evaluate(expression.left, scope);
   const right = evaluate(expression.right, scope);
+  const { operator } = expression;
+  if (operator === "&&" || operator === "||") {
+    // Like Terraform, one operand can decide the result while the other is unknown.
+    const decidingValue = operator === "||";
+    const operands = [left, right];
+    const isDecided =
+      operands.some((operand) => operand.kind === "unknown") &&
+      operands.some(
+        (operand) =>
+          operand.kind === "scalar" && operand.value === decidingValue
+      );
+    if (isDecided) return { kind: "scalar", value: decidingValue };
+  }
   if (!isKnown(left) || !isKnown(right)) return;
 
-  const { operator } = expression;
   if (operator === "==" || operator === "!=") {
     const isEqual = formatValue(left) === formatValue(right);
     return { kind: "scalar", value: isEqual === (operator === "==") };
