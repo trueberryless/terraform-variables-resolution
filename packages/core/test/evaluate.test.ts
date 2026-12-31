@@ -49,6 +49,10 @@ describe("evaluate", () => {
     ['var.sizes["prod"]', '"t3.large"'],
     ["var.zones[1]", '"b"'],
     ["{ a = { b = [1, 2] } }.a.b[1]", "2"],
+    ["false && aws_vpc.main.enable_dns_support", "false"],
+    ["aws_vpc.main.enable_dns_support && false", "false"],
+    ["true || aws_vpc.main.enable_dns_support", "true"],
+    ["aws_vpc.main.enable_dns_support || true", "true"],
   ])("evaluates the operation %s", (expression, label) => {
     expect(getLabel(expression, VARIABLES)).toBe(`→ ${label}`);
   });
@@ -72,6 +76,9 @@ describe("evaluate", () => {
     ['"${var.env}-${random_id.x.hex}"', '"dev-${random_id.x.hex}"'],
     ["[var.env, aws_vpc.main.id]", '["dev", aws_vpc.main.id]'],
     ["uuid()", "uuid()"],
+    ["true && aws_vpc.main.id", "true && aws_vpc.main.id"],
+    ["aws_vpc.main.id || false", "aws_vpc.main.id || false"],
+    ["false && [aws_vpc.main.id]", "false && [aws_vpc.main.id]"],
     [
       "[for zone in var.zones : upper(zone)]",
       "[for zone in var.zones : upper(zone)]",
